@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lead Flow – The Modern Builder | Live Planning Application Intelligence</title>
+  <meta name="description" content="Discover new customers with live planning data. Lead Flow connects construction professionals with qualified project opportunities the moment they're submitted.">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <img src="logo.png" alt="The Modern Builder">
+        <span class="nav-logo-text">Lead Flow</span>
+        <span class="nav-badge">Beta</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#outreach">Outreach</a></li>
+        <li><a href="#acquisition">Growth</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+      </ul>
+      <a href="#pricing" class="nav-cta">Get Early Access</a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-grid"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-powered" style="position:relative;z-index:2;">
+          <img src="planningportal.png" alt="Planning Portal" style="width:28px;height:28px;border-radius:6px;">
+          Powered by The Planning Portal
+        </div>
+        <h1>
+          <span>Never miss a</span>
+          <span class="text-gradient">planning opportunity</span>
+          <span>in your area again.</span>
+        </h1>
+        <p class="hero-sub">
+          Lead Flow monitors live planning applications across the UK and alerts you the moment a new project lands near you. Stop chasing leads — let the right projects find you.
+        </p>
+        <div class="hero-actions">
+          <a href="#pricing" class="btn-primary">Start Free Trial →</a>
+          <a href="#dashboard" class="btn-secondary">See the Dashboard</a>
+        </div>
+        <div class="hero-stats-row">
+          <div>
+            <div class="hero-stat-value" data-target="417">0</div>
+            <div class="hero-stat-label">UK Planning Authorities</div>
+          </div>
+          <div>
+            <div class="hero-stat-value" data-target="1240" data-suffix="+">0</div>
+            <div class="hero-stat-label">Applications Daily</div>
+          </div>
+          <div>
+            <div class="hero-stat-value" data-target="98" data-suffix="%">0</div>
+            <div class="hero-stat-label">Geo-Matched</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS BAR ===== -->
+  <div class="stats-bar">
+    <div class="container">
+      <div class="stats-grid">
+        <div>
+          <div class="stat-number"><span class="accent" data-target="47">0</span></div>
+          <div class="stat-desc">New applications in Greater Manchester this week</div>
+        </div>
+        <div>
+          <div class="stat-number"><span class="accent" data-target="312">0</span></div>
+          <div class="stat-desc">Builders matched to opportunities</div>
+        </div>
+        <div>
+          <div class="stat-number">£<span class="accent" data-target="2.4" data-decimals="1">0</span>M</div>
+          <div class="stat-desc">Estimated project value captured</div>
+        </div>
+        <div>
+          <div class="stat-number"><span class="accent" data-target="4.2" data-decimals="1">0</span> mi</div>
+          <div class="stat-desc">Average distance to matched project</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HOW IT WORKS (Pipeline) ===== -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div class="section-label">⚡ How It Works</div>
+        <h2>From planning application <span class="text-gradient">to your inbox</span> in hours</h2>
+        <p>Our AI-powered pipeline monitors, discovers, and delivers qualified project opportunities directly to you.</p>
+      </div>
+      <div class="pipeline-track">
+        <div class="pipeline-step" data-delay="0">
+          <div class="pipeline-icon orange">📋</div>
+          <h4>Monitor</h4>
+          <p>Live planning applications pulled from 417 UK authorities in real-time</p>
+        </div>
+        <div class="pipeline-step" data-delay="150">
+          <div class="pipeline-icon blue">📍</div>
+          <h4>Geo-Match</h4>
+          <p>Applications matched to your postcode within your chosen radius (15–50 miles)</p>
+        </div>
+        <div class="pipeline-step" data-delay="300">
+          <div class="pipeline-icon green">🔍</div>
+          <h4>Enrich</h4>
+          <p>Project details, applicant info, and estimated value automatically enriched</p>
+        </div>
+        <div class="pipeline-step" data-delay="450">
+          <div class="pipeline-icon amber">📬</div>
+          <h4>Deliver</h4>
+          <p>Instant alerts via email with full project briefs and contact details</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DASHBOARD SECTION ===== -->
+  <section class="section dashboard-section" id="dashboard">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div class="section-label">🗺️ Live Dashboard</div>
+        <h2>Your area. <span class="text-gradient">Your opportunities.</span></h2>
+        <p>See every planning application within your radius. Click any pin for details — or upgrade to unlock full contact information.</p>
+      </div>
+      <div class="dashboard-layout fade-up">
+        <div class="dashboard-map">
+          <div id="map"></div>
+          <div class="map-overlay-badge">
+            <div class="map-badge"><span class="dot"></span> Live – Greater Manchester</div>
+            <div class="map-badge">📍 15 mile radius</div>
+          </div>
+        </div>
+        <div class="dashboard-sidebar">
+          <div class="sidebar-header">
+            <h3>Recent Applications</h3>
+            <span class="sidebar-count" id="sidebar-count">Loading...</span>
+          </div>
+          <div class="sidebar-filters">
+            <button class="filter-chip active" data-filter="all">All</button>
+            <button class="filter-chip" data-filter="extension">Extensions</button>
+            <button class="filter-chip" data-filter="new-build">New Builds</button>
+            <button class="filter-chip" data-filter="renovation">Renovations</button>
+            <button class="filter-chip" data-filter="commercial">Commercial</button>
+          </div>
+          <div class="sidebar-cards" id="sidebar-cards">
+            <!-- Cards injected by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OUTREACH PREVIEW ===== -->
+  <section class="section" id="outreach">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div class="section-label">📬 Smart Outreach</div>
+        <h2>The alert that <span class="text-gradient">wins you work</span></h2>
+        <p>When a matched planning application lands, you receive a personalised alert with everything you need to act immediately.</p>
+      </div>
+      <div class="outreach-grid fade-up">
+        <div class="email-preview">
+          <div class="email-header">
+            <div class="email-row">
+              <span class="email-label">From:</span>
+              <span class="email-value">Lead Flow by The Modern Builder &lt;alerts@leadflow.co.uk&gt;</span>
+            </div>
+            <div class="email-row">
+              <span class="email-label">To:</span>
+              <span class="email-value">james@manchesterbuilders.co.uk</span>
+            </div>
+            <div class="email-row">
+              <span class="email-label">Subject:</span>
+              <span class="email-value" style="font-weight:700;">🏗️ New 3-bed extension just landed 4 miles from you</span>
+            </div>
+          </div>
+          <div class="email-body">
+            <p>Hi James,</p>
+            <p>A new planning application has just been submitted <span class="highlight">4.2 miles from your base</span> in Stockport:</p>
+            <p>
+              <strong>Proposed two-storey rear extension and loft conversion</strong><br>
+              📍 14 Bramhall Lane, Stockport, SK2 6HT<br>
+              📋 Ref: DC/088421/FUL<br>
+              💰 Estimated value: <span class="highlight">£65,000 – £85,000</span><br>
+              📅 Submitted: 25 March 2026
+            </p>
+            <p>This matches your profile criteria: <strong>Extensions & Conversions</strong> within <strong>15 miles</strong> of M4 5BD.</p>
+            <p>View the full application details, homeowner information, and express your interest directly on your dashboard.</p>
+            <a href="#" class="cta-link">View Full Details →</a>
+            <p style="margin-top:24px;font-size:0.75rem;color:#9ca3af;">
+              You're receiving this because you're subscribed to Lead Flow Standard (Greater Manchester).
+              <a href="#" style="color:#6b7280;">Manage preferences</a>
+            </p>
+          </div>
+        </div>
+        <div class="outreach-channels">
+          <div class="channel-card primary">
+            <h4>📧 Email Alerts <span class="channel-badge mvp">MVP</span></h4>
+            <p>Instant, personalised email notifications the moment a matching planning application is submitted. Includes full project brief, location, and estimated value.</p>
+          </div>
+          <div class="channel-card">
+            <h4>💬 WhatsApp Notifications <span class="channel-badge phase2">Phase 2</span></h4>
+            <p>Quick mobile alerts direct to your phone. Tap to view the full application on your dashboard. Perfect for builders on-site.</p>
+          </div>
+          <div class="channel-card">
+            <h4>🔗 LinkedIn Outreach <span class="channel-badge phase2">Phase 2</span></h4>
+            <p>Automated professional networking. Connect with applicants and agents through LinkedIn for relationship-based outreach.</p>
+          </div>
+          <div class="channel-card">
+            <h4>📞 AI Voice Agent <span class="channel-badge phase3">Phase 3</span></h4>
+            <p>Conversational AI that can call builders about new opportunities or follow up with applicants on your behalf.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COLD OUTREACH / ACQUISITION ENGINE ===== -->
+  <section class="section" id="acquisition">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div class="section-label">🎯 Growth Engine</div>
+        <h2>Every planning application is also a <span class="text-gradient">customer acquisition event</span></h2>
+        <p>Subscribers get instant alerts. But the real flywheel? We find builders who DON'T know about Lead Flow yet — and show them exactly what they're missing.</p>
+      </div>
+
+      <!-- Teaser Email Mockup -->
+      <div class="acquisition-flow fade-up">
+        <div class="acq-step">
+          <div class="acq-step-label">Step 1 — The Teaser</div>
+          <div class="email-mock cold-email">
+            <div class="email-header">
+              <div class="email-from">
+                <div class="email-avatar cold">LF</div>
+                <div>
+                  <strong>Lead Flow by The Modern Builder</strong>
+                  <span class="email-address">alerts@leadflow.co.uk</span>
+                </div>
+              </div>
+            </div>
+            <div class="email-subject-line">
+              <strong>⚡ A £65,000 extension project just landed 3 miles from you</strong>
+            </div>
+            <div class="email-body-content">
+              <p>Hi <strong>James</strong>,</p>
+              <p>A new planning application was submitted yesterday within <strong>3.2 miles</strong> of your business:</p>
+              <div class="teaser-detail-box">
+                <div class="teaser-row">
+                  <span class="teaser-label">Project Type</span>
+                  <span class="teaser-value">Rear and side extension — 3-bed semi</span>
+                </div>
+                <div class="teaser-row">
+                  <span class="teaser-label">Estimated Value</span>
+                  <span class="teaser-value highlight">£55,000 – £75,000</span>
+                </div>
+                <div class="teaser-row">
+                  <span class="teaser-label">Distance From You</span>
+                  <span class="teaser-value">3.2 miles</span>
+                </div>
+                <div class="teaser-row blurred-row">
+                  <span class="teaser-label">Full Address</span>
+                  <span class="teaser-value blurred-text">██████████████</span>
+                </div>
+                <div class="teaser-row blurred-row">
+                  <span class="teaser-label">Applicant Details</span>
+                  <span class="teaser-value blurred-text">██████████████</span>
+                </div>
+              </div>
+              <p style="margin-top:16px;font-size:0.85rem;color:var(--color-text-muted);">
+                <strong style="color:var(--color-orange);">23 builders</strong> in your area are already receiving full details on opportunities like this.
+              </p>
+              <div style="text-align:center;margin-top:20px;">
+                <a href="#" class="btn-primary" style="display:inline-block;font-size:0.9rem;padding:12px 28px;">Claim Your Area — See Full Details →</a>
+              </div>
+              <p style="font-size:0.75rem;color:var(--color-text-muted);text-align:center;margin-top:12px;">First month just £99. Cancel anytime.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="acq-arrow-down">
+          <div class="acq-arrow-circle">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <span class="acq-arrow-label">Builder clicks →</span>
+        </div>
+
+        <!-- Claim Your Area Landing Page Mock -->
+        <div class="acq-step">
+          <div class="acq-step-label">Step 2 — Claim Your Area</div>
+          <div class="claim-page-mock">
+            <div class="claim-header">
+              <img src="logo.png" alt="Lead Flow" style="width:32px;height:32px;border-radius:8px;">
+              <span class="claim-brand">Lead Flow</span>
+            </div>
+            <div class="claim-body">
+              <h3>🏗️ A project is waiting for you</h3>
+              <p class="claim-subtitle">There are <strong style="color:var(--color-orange);">4 active planning applications</strong> within 5 miles of your business right now. Claim your area to see full details and be first to bid.</p>
+              <div class="claim-form-mock">
+                <div class="claim-input-row">
+                  <div class="claim-input-group">
+                    <label>Your Business Name</label>
+                    <input type="text" class="wizard-input" value="JT Building Services" readonly>
+                  </div>
+                  <div class="claim-input-group">
+                    <label>Your Postcode</label>
+                    <input type="text" class="wizard-input" value="M21 9PQ" readonly>
+                  </div>
+                </div>
+                <div class="claim-radius-preview">
+                  <div class="claim-radius-badge">📍 15-mile radius</div>
+                  <div class="claim-radius-stats">
+                    <div class="claim-stat">
+                      <span class="claim-stat-num">4</span>
+                      <span class="claim-stat-label">Active applications</span>
+                    </div>
+                    <div class="claim-stat">
+                      <span class="claim-stat-num">12</span>
+                      <span class="claim-stat-label">This month</span>
+                    </div>
+                    <div class="claim-stat">
+                      <span class="claim-stat-num">£2.1M</span>
+                      <span class="claim-stat-label">Total estimated value</span>
+                    </div>
+                  </div>
+                </div>
+                <button class="btn-primary" style="width:100%;padding:14px;font-size:1rem;">Start Free for 30 Days — Then £99/mo →</button>
+                <p style="font-size:0.75rem;color:var(--color-text-muted);text-align:center;margin-top:8px;">No credit card required. Cancel anytime.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flywheel Economics -->
+      <div class="flywheel-section fade-up">
+        <div class="section-header" style="margin-bottom:24px;">
+          <div class="section-label">📊 The Flywheel</div>
+          <h3>One planning application. <span class="text-gradient">Multiple revenue streams.</span></h3>
+        </div>
+        <div class="flywheel-grid">
+          <div class="flywheel-step">
+            <div class="flywheel-icon">📋</div>
+            <div class="flywheel-num">1</div>
+            <div class="flywheel-label">Planning application submitted</div>
+            <div class="flywheel-detail">3-bed rear extension, Stockport</div>
+          </div>
+          <div class="flywheel-connector">→</div>
+          <div class="flywheel-step">
+            <div class="flywheel-icon">🔍</div>
+            <div class="flywheel-num">~35</div>
+            <div class="flywheel-label">Builders discovered</div>
+            <div class="flywheel-detail">Within 15-mile radius via enrichment pipeline</div>
+          </div>
+          <div class="flywheel-connector">→</div>
+          <div class="flywheel-step">
+            <div class="flywheel-icon">📧</div>
+            <div class="flywheel-num">35</div>
+            <div class="flywheel-label">Personalised teasers sent</div>
+            <div class="flywheel-detail">Urgency-driven, account-based emails</div>
+          </div>
+          <div class="flywheel-connector">→</div>
+          <div class="flywheel-step highlight-step">
+            <div class="flywheel-icon">💰</div>
+            <div class="flywheel-num">2–4</div>
+            <div class="flywheel-label">New subscribers</div>
+            <div class="flywheel-detail">£198–£396 new MRR per application</div>
+          </div>
+        </div>
+        <div class="flywheel-summary">
+          <p><strong style="color:var(--color-orange);">Greater Manchester alone</strong> processes <strong>~800 planning applications per month</strong>. At a 5% builder-to-subscriber conversion rate, that's <strong style="color:var(--color-green);">50+ new paying customers every month</strong> — acquired at virtually zero cost.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRICING ===== -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div class="section-label">💰 Simple Pricing</div>
+        <h2>Invest in your <span class="text-gradient">next project pipeline</span></h2>
+        <p>One planning application won could pay for years of Lead Flow. Choose the coverage that fits your business.</p>
+      </div>
+      <div class="pricing-grid fade-up">
+        <!-- Starter -->
+        <div class="pricing-card">
+          <div class="pricing-tier">Starter</div>
+          <div class="pricing-amount">
+            <span class="price">£99</span><span class="period">/month</span>
+          </div>
+          <div class="pricing-promo">🎉 First month £49 — Limited time</div>
+          <p class="pricing-desc">Perfect for sole traders and small firms getting started with planning-led prospecting.</p>
+          <ul class="pricing-features">
+            <li>10-mile radius from your base</li>
+            <li>Up to 20 alerts per month</li>
+            <li>Email notifications</li>
+            <li>Basic project details</li>
+            <li class="disabled">Contact information</li>
+            <li class="disabled">Multi-region access</li>
+          </ul>
+          <a href="#" class="pricing-btn secondary">Start Free Trial</a>
+        </div>
+        <!-- Standard -->
+        <div class="pricing-card featured">
+          <div class="pricing-tier">Standard</div>
+          <div class="pricing-amount">
+            <span class="price">£199</span><span class="period">/month</span>
+            <span class="pricing-original">£249</span>
+          </div>
+          <div class="pricing-promo">🎉 First month £99 — Launch offer</div>
+          <p class="pricing-desc">The complete package for growing construction businesses who want every opportunity in their area.</p>
+          <ul class="pricing-features">
+            <li>15-mile radius from your base</li>
+            <li>Unlimited alerts</li>
+            <li>Email + WhatsApp notifications</li>
+            <li>Full project details</li>
+            <li>Applicant contact information</li>
+            <li class="disabled">Nationwide access</li>
+          </ul>
+          <a href="#" class="pricing-btn primary">Get Started — £99 First Month</a>
+        </div>
+        <!-- Enterprise -->
+        <div class="pricing-card">
+          <div class="pricing-tier">Enterprise</div>
+          <div class="pricing-amount">
+            <span class="price">Custom</span>
+          </div>
+          <div class="pricing-promo">📞 Speak to our team</div>
+          <p class="pricing-desc">Multi-region and nationwide coverage for established firms and developers operating at scale.</p>
+          <ul class="pricing-features">
+            <li>Nationwide coverage</li>
+            <li>Unlimited alerts & regions</li>
+            <li>All notification channels</li>
+            <li>Full project + contact details</li>
+            <li>API access</li>
+            <li>Dedicated account manager</li>
+          </ul>
+          <a href="#" class="pricing-btn secondary">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SETUP WIZARD ===== -->
+  <section class="section" id="setup">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div class="section-label">🚀 Quick Setup</div>
+        <h2>Up and running in <span class="text-gradient">under 2 minutes</span></h2>
+        <p>Tell us where you're based, how far you'll travel, and what types of projects you want. We handle the rest.</p>
+      </div>
+      <div class="wizard-preview fade-up">
+        <div class="wizard-progress">
+          <div class="wizard-step-indicator done">
+            <div class="step-circle">✓</div>
+            <span>Your Details</span>
+          </div>
+          <div class="wizard-step-indicator active">
+            <div class="step-circle">2</div>
+            <span>Coverage Area</span>
+          </div>
+          <div class="wizard-step-indicator">
+            <div class="step-circle">3</div>
+            <span>Project Types</span>
+          </div>
+        </div>
+        <div class="wizard-body">
+          <h3>Set your coverage area</h3>
+          <p>Enter your business postcode and choose how far you're willing to travel for a project.</p>
+          <div class="wizard-input-group">
+            <input type="text" class="wizard-input" value="M4 5BD" placeholder="Your postcode">
+            <button class="btn-primary" style="white-space:nowrap;">Locate Me</button>
+          </div>
+          <p style="font-size:0.85rem;color:var(--color-text-secondary);margin-bottom:20px;">Select your coverage radius:</p>
+          <div class="radius-options">
+            <div class="radius-option">10 miles</div>
+            <div class="radius-option selected">15 miles</div>
+            <div class="radius-option">30 miles</div>
+            <div class="radius-option">50 miles</div>
+          </div>
+          <button class="btn-primary">Continue to Project Types →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DISCUSSION / OPEN QUESTIONS ===== -->
+  <section class="section" id="discussion">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div class="section-label">💬 Discussion Points</div>
+        <h2>Key questions to <span class="text-gradient">shape the MVP</span></h2>
+        <p>Open items for today's session — decisions that will determine our technical approach and go-to-market strategy.</p>
+      </div>
+      <div class="questions-grid fade-up">
+        <div class="question-card">
+          <div class="q-number">Data Source</div>
+          <h4>What planning data feed does TMB currently use?</h4>
+          <p>Do you have direct API access to the Planning Portal, or are you using an aggregator like PlanIt? This determines whether we build on your existing pipeline or create a new one.</p>
+        </div>
+        <div class="question-card">
+          <div class="q-number">Geography</div>
+          <h4>How should we segment the UK for the pilot?</h4>
+          <p>Start with one region (e.g., Greater Manchester) and expand? Or launch nationally from day one? Regional approach de-risks but delays scale.</p>
+        </div>
+        <div class="question-card">
+          <div class="q-number">Target Audience</div>
+          <h4>Which builders are highest priority?</h4>
+          <p>Sole traders doing extensions? Medium firms doing new builds? Or all construction professionals? This shapes our enrichment strategy and pricing.</p>
+        </div>
+        <div class="question-card">
+          <div class="q-number">Application Types</div>
+          <h4>Which planning application types drive the most value?</h4>
+          <p>Householder extensions, new dwellings, change of use, commercial? Should we filter by estimated project value threshold?</p>
+        </div>
+        <div class="question-card">
+          <div class="q-number">Enrichment Depth</div>
+          <h4>How much contact data do we need per lead?</h4>
+          <p>Just the applicant name and address from the application? Or do we want to enrich with phone, email, company details via Companies House and other sources?</p>
+        </div>
+        <div class="question-card">
+          <div class="q-number">Existing Assets</div>
+          <h4>What does TMB's current direct mail workflow look like?</h4>
+          <p>Understanding the existing process helps us identify where Lead Flow adds the most value and avoids duplicating what already works.</p>
+        </div>
+        <div class="question-card">
+          <div class="q-number">Revenue Model</div>
+          <h4>Subscription vs. pay-per-lead — or both?</h4>
+          <p>£199/mo gives predictable revenue but limits upside. A credit-based model could capture more value from high-intent builders. What's the preference?</p>
+        </div>
+        <div class="question-card">
+          <div class="q-number">Go-to-Market</div>
+          <h4>How will TMB acquire the first 50 paying subscribers?</h4>
+          <p>Existing TMB suppliers, cold outreach using the same planning data pipeline, trade show presence, or partnerships with builders' merchants?</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ROADMAP ===== -->
+  <section class="section" id="roadmap">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div class="section-label">🗓️ Product Roadmap</div>
+        <h2>Where <span class="text-gradient">Lead Flow</span> is heading</h2>
+        <p>A phased approach to building the UK's most powerful planning intelligence platform for construction professionals.</p>
+      </div>
+      <div class="roadmap-track fade-up">
+        <div class="roadmap-item">
+          <div class="roadmap-dot active">🚀</div>
+          <div class="roadmap-content">
+            <h4>Phase 1 — MVP Launch</h4>
+            <p>Live planning application monitoring, geo-matched dashboard, email alerts, builder self-service sign-up with Stripe payments. Greater Manchester pilot region.</p>
+            <span class="roadmap-tag current">April 2026</span>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-dot future">💬</div>
+          <div class="roadmap-content">
+            <h4>Phase 2 — Multi-Channel Outreach</h4>
+            <p>WhatsApp notifications, LinkedIn connection requests, multi-region expansion, advanced filtering by project value and application type.</p>
+            <span class="roadmap-tag planned">Late April 2026</span>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-dot future">🤝</div>
+          <div class="roadmap-content">
+            <h4>Phase 3 — Introduction Requests</h4>
+            <p>Builders can request TMB to introduce them to the homeowner/applicant. Two-sided marketplace matching based on project type, location, and builder rating.</p>
+            <span class="roadmap-tag planned">May 2026</span>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-dot future">📞</div>
+          <div class="roadmap-content">
+            <h4>Phase 4 — AI Voice & Quoting</h4>
+            <p>AI voice agent for proactive outreach, in-platform quoting system, builder verification and ratings, and a full CRM for managing project pipelines.</p>
+            <span class="roadmap-tag planned">Late May 2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="section cta-section">
+    <div class="container">
+      <div class="fade-up">
+        <div class="section-label">🏗️ Ready to grow?</div>
+        <h2>Stop waiting for the phone to ring.<br><span class="text-gradient">Let the right projects find you.</span></h2>
+        <p>Join the pilot programme and be among the first builders in Greater Manchester to receive live planning alerts.</p>
+        <div class="cta-buttons">
+          <a href="#pricing" class="btn-primary" style="font-size:1.1rem;padding:18px 40px;">Get Early Access — £99/month →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">
+          <img src="logo.png" alt="TMB">
+          <span style="font-weight:600;font-size:0.9rem;">Lead Flow</span>
+        </div>
+        <p>© 2026 The Modern Builder Limited. All rights reserved. Powered by B2BEE Ltd.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
